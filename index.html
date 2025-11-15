@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>G9 Bilingual English — Conditionals (Sets A & B)</title>
+
+<!-- Fonts & Base Styles -->
+<style>
+  :root{
+    --bg:#f7f7fb; --card:#ffffff; --ink:#1e1e2a; --muted:#5a6072;
+    --accent:#5b7cff; --accent2:#8f5cff;
+  }
+  html,body{height:100%}
+  body{margin:0; background:var(--bg); color:var(--ink);
+       font-family:"Times New Roman", Times, serif; line-height:1.5}
+  .wrap{max-width:980px; margin:0 auto; padding:24px}
+  .header{
+    position:sticky; top:0; z-index:10; backdrop-filter:saturate(140%) blur(6px);
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#fff; padding:16px 0; box-shadow:0 2px 12px rgba(0,0,0,.15);
+  }
+  .title{margin:0; font-size:28px; letter-spacing:.2px}
+  .sub{opacity:.95; font-size:15px}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+  .btn{
+    border:0; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:bold;
+    color:#fff; background:rgba(255,255,255,.15); transition:transform .05s ease, background .2s ease;
+  }
+  .btn:hover{background:rgba(255,255,255,.25)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:#fff; color:var(--accent)}
+  .btn.outline{background:transparent; outline:2px solid #fff}
+  .card{
+    background:var(--card); border-radius:16px; box-shadow:0 10px 24px rgba(19,22,34,.08);
+    padding:20px 22px; margin:18px 0;
+  }
+  .section-title{margin:0 0 8px; font-size:22px}
+  .grid{display:grid; gap:14px}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  label{font-weight:bold}
+  input[type=text]{padding:8px 10px; border:1px solid #d8dbe6; border-radius:10px; min-width:200px}
+  .hint{color:var(--muted); font-size:14px; margin:6px 0 0}
+  .q{padding:14px; border:1px solid #eee; border-radius:12px; background:#fafbff}
+  .q + .q{margin-top:10px}
+  .q h4{margin:0 0 8px; font-size:18px}
+  .choices{display:grid; gap:8px}
+  .choices label{font-weight:normal}
+  .pill{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%;
+        font-weight:bold; color:#fff; background:linear-gradient(135deg,var(--accent),var(--accent2)); margin-right:8px}
+  .set-tabs{display:flex; gap:10px; flex-wrap:wrap}
+  .tab{background:#e7e9f7; color:#2c3170; border:0; padding:8px 12px; border-radius:10px; cursor:pointer}
+  .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; font-weight:bold}
+  .footer{color:var(--muted); text-align:center; padding:24px 0}
+  .hidden{display:none}
+</style>
+
+<!-- Libraries (correct order; no integrity attributes) -->
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.0/FileSaver.min.js"></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="wrap">
+      <h1 class="title">G9 Bilingual English — Unreal & Real Conditionals</h1>
+      <div class="sub">Zero • First • Second • Third • Mixed — British Council B1–B2</div>
+      <div class="toolbar">
+        <button class="btn primary" id="downloadBtn">Download Answer Sheet (.docx)</button>
+        <button class="btn outline" id="toggleSetBtn">Switch to Set B</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card grid">
+      <h2 class="section-title">Student Information</h2>
+      <div class="row">
+        <label for="studentName">Name:</label>
+        <input id="studentName" type="text" placeholder="e.g., Nadol Kaewyen" />
+        <label for="studentClass">Class:</label>
+        <input id="studentClass" type="text" placeholder="e.g., M.3 / SMBP 3.4" />
+        <label for="studentNo">No.:</label>
+        <input id="studentNo" type="text" placeholder="e.g., 12" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="set-tabs">
+        <button class="tab active" id="tabA">Set A</button>
+        <button class="tab" id="tabB">Set B</button>
+      </div>
+
+      <!-- =========================
+           SET A (sample structure)
+           ========================= -->
+      <div id="setA" data-set="A">
+        <!-- MCQ -->
+        <div class="q question" data-type="mcq">
+          <h4><span class="pill">Q1</span>Which sentence is a general truth (Zero conditional)?</h4>
+          <div class="choices">
+            <label><input type="radio" name="a_q1" value="A" /> A. If it rains tomorrow, we’ll cancel.</label>
+            <label><input type="radio" name="a_q1" value="B" /> B. If water freezes, it becomes solid.</label>
+            <label><input type="radio" name="a_q1" value="C" /> C. If I had studied, I would have passed.</label>
+            <label><input type="radio" name="a_q1" value="D" /> D. If I were taller, I’d play basketball.</label>
+          </div>
+          <div class="hint">Hint: timeless cause → effect.</div>
+        </div>
+
+        <!-- MCQ -->
+        <div class="q question" data-type="mcq">
+          <h4><span class="pill">Q2</span>Choose the second conditional.</h4>
+          <div class="choices">
+            <label><input type="radio" name="a_q2" value="A" /> A. If I win the match, I’ll treat you.</label>
+            <label><input type="radio" name="a_q2" value="B" /> B. If I lived nearer, I would visit more.</label>
+            <label><input type="radio" name="a_q2" value="C" /> C. If it rained, the streets got wet.</label>
+            <label><input type="radio" name="a_q2" value="D" /> D. If I had left earlier, I’d have arrived on time.</label>
+          </div>
+          <div class="hint">Hint: past form + would + base verb (unreal now).</div>
+        </div>
+
+        <!-- Open-ended -->
+        <div class="q question" data-type="open">
+          <h4><span class="pill">Q3</span>Rewrite with a third conditional: “We missed the flight because we didn’t book a taxi.”</h4>
+          <input type="text" class="open-input" placeholder="Type your sentence…" />
+          <div class="hint">Hint: if + past perfect … would have + past participle.</div>
+        </div>
+      </div>
+
+      <!-- =========================
+           SET B (sample structure)
+           ========================= -->
+      <div id="setB" class="hidden" data-set="B">
+        <!-- MCQ -->
+        <div class="q question" data-type="mcq">
+          <h4><span class="pill">Q1</span>Which is a mixed (past → present) conditional?</h4>
+          <div class="choices">
+            <label><input type="radio" name="b_q1" value="A" /> A. If you heat ice, it melts.</label>
+            <label><input type="radio" name="b_q1" value="B" /> B. If I had saved more, I would be debt-free now.</label>
+            <label><input type="radio" name="b_q1" value="C" /> C. If it rains, we’ll stay in.</label>
+            <label><input type="radio" name="b_q1" value="D" /> D. If I were rich, I’d travel the world.</label>
+          </div>
+          <div class="hint">Hint: past perfect → would + base verb (present result).</div>
+        </div>
+
+        <!-- Open-ended -->
+        <div class="q question" data-type="open">
+          <h4><span class="pill">Q2</span>Write a first conditional about your class rules.</h4>
+          <input type="text" class="open-input" placeholder="If …, we will …" />
+          <div class="hint">Hint: if + present simple … will/can/should + base verb.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer">© SMBP – Conditionals Exam UI (Times New Roman)</section>
+  </main>
+
+<script>
+(function(){
+  // --- state & helpers ---
+  let activeSet = "A";
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  function showSet(set){
+    activeSet = set;
+    $("#setA").classList.toggle("hidden", set !== "A");
+    $("#setB").classList.toggle("hidden", set !== "B");
+    $("#tabA").classList.toggle("active", set === "A");
+    $("#tabB").classList.toggle("active", set === "B");
+    $("#toggleSetBtn").textContent = set === "A" ? "Switch to Set B" : "Switch to Set A";
+  }
+
+  $("#tabA").addEventListener("click",()=>showSet("A"));
+  $("#tabB").addEventListener("click",()=>showSet("B"));
+  $("#toggleSetBtn").addEventListener("click",()=>showSet(activeSet==="A"?"B":"A"));
+
+  // --- DOCX export ---
+  async function downloadDocx(){
+    const dlib = window.docx || globalThis.docx;
+    if(!dlib){
+      alert("The DOCX library didn’t load. Please check your network or content-security policy and try again.");
+      return;
+    }
+    const { Document, Packer, Paragraph, TextRun, HeadingLevel } = dlib;
+
+    const name = $("#studentName").value.trim() || "Student";
+    const klass = $("#studentClass").value.trim() || "";
+    const no = $("#studentNo").value.trim() || "";
+    const now = new Date().toLocaleString();
+
+    // collect visible questions in the active set
+    const container = activeSet === "A" ? $("#setA") : $("#setB");
+    const qs = Array.from(container.querySelectorAll(".question"));
+
+    // Build paragraphs
+    const children = [];
+    children.push(new Paragraph({
+      heading: HeadingLevel.TITLE,
+      children:[ new TextRun(`Answer Sheet — Set ${activeSet}`) ]
+    }));
+    children.push(new Paragraph(`Name: ${name}    Class: ${klass}    No.: ${no}`));
+    children.push(new Paragraph(`Generated: ${now}`));
+    children.push(new Paragraph(" "));
+
+    let index = 1;
+    for(const q of qs){
+      const qTitle = q.querySelector("h4")?.innerText?.replace(/\s+/g," ").trim() || `Question ${index}`;
+      children.push(new Paragraph({ children: [ new TextRun({ text: `Q${index}. ${qTitle}`, bold:true }) ] }));
+
+      if(q.dataset.type === "mcq"){
+        const checked = q.querySelector("input[type=radio]:checked");
+        const answer = checked ? checked.value : "(not selected)";
+        children.push(new Paragraph(`Your answer: ${answer}`));
+      }else{
+        const ans = q.querySelector(".open-input")?.value?.trim() || "(no response)";
+        children.push(new Paragraph("Your answer:"));
+        children.push(new Paragraph({ children:[ new TextRun({ text: ans }) ] }));
+      }
+      children.push(new Paragraph(" "));
+      index++;
+    }
+
+    const doc = new Document({ sections:[{ properties:{}, children }]});
+    const blob = await Packer.toBlob(doc);
+    const fname = `Answer_Sheet_Set_${activeSet}.docx`;
+    saveAs(blob, fname);
+  }
+
+  $("#downloadBtn").addEventListener("click", downloadDocx);
+})();
+</script>
+</body>
+</html>
